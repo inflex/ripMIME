@@ -2867,7 +2867,7 @@ int MIME_unpack_stage2( FFGET_FILE *f, char *unpackdir, struct MIMEH_header_info
                             {
                                 // If the content_type is set to message/RFC822
                                 // then we simply read off the data to the next
-                                // boundary into a seperate file, then 'reload'
+                                // boundary into a separate file, then 'reload'
                                 // the file into ripMIME.  Certainly, this is not
                                 // the most efficent way of dealing with nested emails
                                 // however, it is a rather robust/reliable way.
