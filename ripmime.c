@@ -52,7 +52,7 @@ struct RIPMIME_globals
 char defaultdir[] = ".";
 struct RIPMIME_globals *ripmime_globals = NULL;
 
-char version[] = "v1.4.1.0 - September 20, 2022 (C) PLDaniels http://www.pldaniels.com/ripmime";
+char version[] = "v1.4.1.1 - December 23, 2026 (C) PLDaniels http://www.pldaniels.com/ripmime";
 char help[] = "ripMIME -i <mime file> -d <directory>"
    "[-p prefix] [-e [header file]] [-vVh] [--version]"
    "[--no_nameless] [--unique_names [--prefix|--postfix|--infix|--randprefix|--randpostfix|--randinfix]]"

@@ -4,6 +4,16 @@ Format of entry line:
 	- <Developer initials>:<Change made for REL[ease] or DEV[elopment] versions>
 
 CHANGES---------------------------------------------------------------
+Wed Dec 23 2026
+	-PLD:REL:1.4.1.1
+	SECURITY: TNEF (winmail.dat) attachment titles were used as file
+	names without being checked, so a title such as "../../x" was
+	written outside of the output directory. Titles are now reduced
+	to a plain file name.
+
+	Workaround for older versions: --no-tnef
+
+
 Tue Sep 20 2022
 	-PLD:DEV:
 	Fixed multiline header compositions such as filename*1=... where

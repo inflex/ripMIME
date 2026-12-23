@@ -320,6 +320,33 @@ char *make_string(uint8 *tsp, int size)
 
 
 /*------------------------------------------------------------------------
+Procedure:     TNEF_sanitize_title ID:1
+Purpose:       Reduces an attachment title to a plain file name, in place.
+               Titles come straight out of the TNEF data, so one such as
+               "../../x" would otherwise be written outside of the output
+               directory.
+Input:         char *title: buffer of at least 3 bytes
+Output:
+Errors:
+------------------------------------------------------------------------*/
+static void TNEF_sanitize_title( char *title )
+{
+	char *p, *base = title;
+
+	for (p = title; *p != '\0'; p++)
+	{
+		if ((*p == '/')||(*p == '\\')) base = p +1;
+	}
+	if (base != title) memmove(title, base, strlen(base) +1);
+
+	/** Nothing left, or a directory. Keep the data, under a harmless name **/
+	if ((title[0] == '\0')||(strcmp(title,".") == 0)||(strcmp(title,"..") == 0))
+	{
+		strcpy(title, "__");
+	}
+}
+
+/*------------------------------------------------------------------------
 Procedure:     save_attach_data ID:1
 Purpose:
 Input:
@@ -332,6 +359,7 @@ int save_attach_data(char *title, uint8 *tsp, uint32 size)
 	char filename[1024];
 	size_t bc;
 
+	TNEF_sanitize_title( title );
 	snprintf(filename, sizeof(filename),"%s/%s", TNEF_glb.path, title );
 
 	out = fopen(filename, "w");
